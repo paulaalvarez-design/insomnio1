@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadie duerme a las 3AM | Análisis del Insomnio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #020617; /* slate-950 */
+            color: #cbd5e1; /* slate-300 */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+        .box-glow {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px; 
+        }
+        @media (min-width: 768px) { 
+            .chart-container { height: 350px; } 
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-900">
+
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">📱</span>
+                    <span class="text-cyan-400 font-bold tracking-widest text-sm md:text-base">3:00 AM</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#investigacion" class="hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">El Insomnio</a>
+                        <a href="#perfiles" class="hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Perfiles Clínicos</a>
+                        <a href="#factores" class="hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Factores</a>
+                        <a href="#etapas" class="hover:text-cyan-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Fases</a>
+                        <a href="#soluciones" class="bg-cyan-900/50 text-cyan-400 hover:bg-cyan-900 transition-colors px-4 py-2 rounded-md text-sm font-medium border border-cyan-800">Desconectar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center min-h-[80vh] text-center px-4">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-900/20 via-slate-950 to-slate-950"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <span class="text-5xl mb-6 block drop-shadow-[0_0_15px_rgba(34,211,238,0.8)]">💬</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4">
+                Nadie duerme a las <span class="text-cyan-400 text-glow">3AM</span>
+            </h1>
+            <p class="mt-6 text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto font-light">
+                Cuando todo está en silencio, aparece tu versión más honesta. Por la noche pensamos lo que evitamos durante el día.
+            </p>
+            <div class="mt-10">
+                <a href="#investigacion" class="inline-flex items-center justify-center px-8 py-3 border border-cyan-400 text-base font-medium rounded-full text-cyan-400 hover:bg-cyan-400 hover:text-slate-950 transition-all duration-300 animate-pulse">
+                    Descubrir la verdad &#8595;
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-32">
+
+        <section id="investigacion" class="scroll-mt-24">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">¿Qué es realmente el Insomnio?</h2>
+                <p class="text-slate-400 text-lg max-w-3xl">
+                    Más allá de una mala noche, el insomnio es un trastorno del sueño frecuente que puede causar dificultad para conciliar el sueño (quedarse dormido) o mantenerlo, o puede hacer que te despiertes demasiado temprano y no puedas volver a dormir. En la Generación Z, se ha transformado en una epidemia de <em class="text-cyan-400 not-italic">overthinking</em> y soledad digital.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl box-glow">
+                        <h3 class="text-xl font-semibold text-cyan-400 mb-3">Tipos de Insomnio</h3>
+                        <ul class="space-y-4 text-slate-300">
+                            <li class="flex items-start">
+                                <span class="text-cyan-400 mr-2 mt-1">&#9656;</span>
+                                <div>
+                                    <strong class="text-white">De conciliación:</strong> Dificultad para dormirse al acostarse. Común en mentes hiperactivas y ansiosas.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-cyan-400 mr-2 mt-1">&#9656;</span>
+                                <div>
+                                    <strong class="text-white">De mantenimiento:</strong> Despertares nocturnos frecuentes con incapacidad para volver a dormir. A menudo ligado al estrés subconsciente.
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-cyan-400 mr-2 mt-1">&#9656;</span>
+                                <div>
+                                    <strong class="text-white">Crónico vs Agudo:</strong> Crónico ocurre al menos 3 noches por semana durante 3 meses. El agudo es breve, provocado por un evento estresante.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl">
+                        <h3 class="text-xl font-semibold text-cyan-400 mb-3">Señales de Alarma</h3>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">Fatiga diurna</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">Irritabilidad</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">Ansiedad al anochecer</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">Problemas de memoria</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">Palpitaciones nocturnas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl flex flex-col items-center">
+                    <h3 class="text-lg font-medium text-center text-slate-300 mb-4">Calidad del sueño en jóvenes (18-25 años)</h3>
+                    <div class="chart-container">
+                        <canvas id="insomniaChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 text-center">Datos representativos del impacto de la hiperconexión en el descanso.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="perfiles" class="scroll-mt-24">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Los Perfiles de la Noche</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    El insomnio no es igual para todos. A las 3AM, diferentes trastornos del sueño se manifiestan como mensajes de nuestra propia mente. Selecciona un caso clínico.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="loadCharacter('lucia')" class="char-btn border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400" id="btn-lucia">
+                    <div class="text-2xl mb-2">🎭</div>
+                    <div class="font-bold text-lg">Lucía, 21</div>
+                    <div class="text-sm text-slate-400">Sobrepensar y Apnea</div>
+                </button>
+                <button onclick="loadCharacter('laura')" class="char-btn border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400" id="btn-laura">
+                    <div class="text-2xl mb-2">📱</div>
+                    <div class="font-bold text-lg">Laura, 23</div>
+                    <div class="text-sm text-slate-400">Vacío e Insomnio Crónico</div>
+                </button>
+                <button onclick="loadCharacter('daniel')" class="char-btn border border-slate-700 bg-slate-900 hover:bg-slate-800 text-white p-4 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400" id="btn-daniel">
+                    <div class="text-2xl mb-2">🕰️</div>
+                    <div class="font-bold text-lg">Daniel, 24</div>
+                    <div class="text-sm text-slate-400">Estrés y Parálisis</div>
+                </button>
+            </div>
+
+            <div id="character-display" class="bg-slate-900 border border-slate-700 rounded-2xl p-6 md:p-10 min-h-[350px] relative overflow-hidden hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                    <div class="md:col-span-2 space-y-6">
+                        <div>
+                            <h3 id="char-name" class="text-3xl font-bold text-white mb-1">...</h3>
+                            <p id="char-profile" class="text-cyan-400 text-sm font-mono tracking-wide uppercase">...</p>
+                        </div>
+                        
+                        <div class="bg-black/50 border border-slate-800 rounded-lg p-4 relative">
+                            <div class="absolute -top-3 left-4 bg-slate-900 px-2 text-xs text-slate-400">Mensaje recibido a las 3:00 AM</div>
+                            <p id="char-message" class="text-lg italic text-slate-300 font-serif">"..."</p>
+                        </div>
+                        
+                        <div>
+                            <div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Diagnóstico</div>
+                            <p id="char-conflict" class="text-white font-medium">...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-3 space-y-6">
+                        <div>
+                            <h4 class="text-xl font-semibold text-white mb-2 border-b border-slate-800 pb-2">El Trastorno Oculto</h4>
+                            <p id="char-story" class="text-slate-400 leading-relaxed"></p>
+                        </div>
+                        
+                        <div class="bg-slate-800/50 rounded-lg p-4">
+                            <h4 class="text-sm font-bold text-cyan-400 mb-2 uppercase">Análisis Clínico del Caso</h4>
+                            <p id="char-analysis" class="text-sm text-slate-300"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="character-prompt" class="text-center py-12 border border-dashed border-slate-700 rounded-2xl text-slate-500">
+                Selecciona un perfil arriba para analizar su trastorno del sueño.
+            </div>
+        </section>
+
+        <section id="factores" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container">
+                        <canvas id="factorsChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Lo que te mantiene despierto</h2>
+                    <p class="text-slate-400 text-lg">
+                        El insomnio rara vez surge de la nada. Es una ecuación compleja donde factores físicos, psicológicos y ambientales chocan en la oscuridad.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 border border-slate-800 rounded-lg bg-slate-900/50 hover:bg-slate-900 transition-colors">
+                            <h4 class="text-cyan-400 font-semibold mb-1">Factores Psicológicos (Ansiedad & Overthinking)</h4>
+                            <p class="text-sm text-slate-400">El cerebro utiliza el silencio nocturno para procesar miedos y problemas no resueltos. La hiperactivación cognitiva impide la transición a las fases profundas del sueño.</p>
+                        </div>
+                        <div class="p-4 border border-slate-800 rounded-lg bg-slate-900/50 hover:bg-slate-900 transition-colors">
+                            <h4 class="text-cyan-400 font-semibold mb-1">Factores Ambientales (Luz Azul)</h4>
+                            <p class="text-sm text-slate-400">La "soledad digital" y el uso de pantallas emiten luz azul que inhibe la producción de melatonina, la hormona que regula el ciclo circadiano.</p>
+                        </div>
+                        <div class="p-4 border border-slate-800 rounded-lg bg-slate-900/50 hover:bg-slate-900 transition-colors">
+                            <h4 class="text-cyan-400 font-semibold mb-1">Consecuencias a largo plazo</h4>
+                            <p class="text-sm text-slate-400">No dormir no solo cansa. Aumenta el riesgo de depresión, debilita el sistema inmunológico, altera el metabolismo y disminuye drásticamente la capacidad de procesamiento cognitivo y emocional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Las etapas de una noche sin dormir -->
+        <section id="etapas" class="scroll-mt-24">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Las etapas de una noche sin dormir</h2>
+                <p class="text-slate-400 text-lg max-w-3xl">
+                    El insomnio no es solo la ausencia de sueño. Es un viaje psicológico que tu mente impone cuando bajan las defensas del día.
+                </p>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-4 md:ml-6 space-y-10 pb-4">
+                
+                <!-- Etapa 1 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.1s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">🛏️</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 1 · 23:30</div>
+                        <h3 class="text-xl font-bold text-white mb-2">El intento de apagón</h3>
+                        <p class="text-slate-400 text-sm mb-4">Te acuestas. Estás agotado. Sin embargo, en cuanto apagas la luz, notas un vacío. El silencio de tu habitación resulta ensordecedor cuando ya no hay gente a tu alrededor para distraerte.</p>
+                        <div class="bg-black/40 border-l-2 border-slate-600 p-3 rounded-r">
+                            <p class="text-slate-300 italic text-sm font-serif">"El silencio es demasiado ruidoso hoy, ¿verdad?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.2s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">🕰️</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 2 · 01:15</div>
+                        <h3 class="text-xl font-bold text-white mb-2">La aparición de la grieta</h3>
+                        <p class="text-slate-400 text-sm mb-4">Una idea aparentemente aleatoria cruza tu mente. Un recuerdo inofensivo, una conversación de hace meses, alguien que ya no está. Tu cerebro ha encontrado la grieta perfecta para colarse.</p>
+                        <div class="bg-black/60 border-l-2 border-cyan-500 p-3 rounded-r box-glow">
+                            <p class="text-cyan-300 italic text-sm font-serif text-glow">"¿Seguro que no lo arruinaste tú?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.3s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">🌪️</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 3 · 02:40</div>
+                        <h3 class="text-xl font-bold text-white mb-2">El espiral (Overthinking)</h3>
+                        <p class="text-slate-400 text-sm mb-4">Ya no hay freno. El cerebro conecta puntos inexistentes. Repasas cada palabra que dijiste hoy intentando descifrar si lograste agradar o si volviste a fallar. La necesidad de ser perfecto te devora en la oscuridad.</p>
+                        <div class="bg-black/60 border-l-2 border-cyan-500 p-3 rounded-r box-glow">
+                            <p class="text-cyan-300 italic text-sm font-serif text-glow">"Se dieron cuenta de que fingías. Todos lo saben."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 4 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.4s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">🫀</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 4 · 03:15</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Activación física</h3>
+                        <p class="text-slate-400 text-sm mb-4">El estrés mental se vuelve físico. Tu ritmo cardíaco se acelera. Sientes que te falta el aire por una fracción de segundo, despertándote con un sobresalto. Estás atrapado, casi paralizado, en tu propia cama.</p>
+                        <div class="bg-black/60 border-l-2 border-cyan-500 p-3 rounded-r box-glow">
+                            <p class="text-cyan-300 italic text-sm font-serif text-glow">"No puedes moverte porque el peso de la realidad te aplasta."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 5 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.5s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">📱</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 5 · 04:00</div>
+                        <h3 class="text-xl font-bold text-white mb-2">La anestesia digital</h3>
+                        <p class="text-slate-400 text-sm mb-4">Te rindes. Alargas el brazo hacia la mesita de noche buscando la luz azul. Scrolleas sin un destino, absorbiendo contenido que no recuerdas, solo para silenciar a la voz de tu cabeza.</p>
+                        <div class="bg-black/40 border-l-2 border-slate-600 p-3 rounded-r">
+                            <p class="text-slate-300 italic text-sm font-serif">"Brilla más tu pantalla que tu futuro a estas horas."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapa 6 -->
+                <div class="relative pl-8 md:pl-12 group fade-in" style="animation-delay: 0.6s;">
+                    <div class="absolute -left-[17px] top-2 bg-slate-950 border-2 border-slate-700 group-hover:border-cyan-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <span class="text-xs">⏳</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 group-hover:border-cyan-900/50 p-6 rounded-xl transition-all shadow-lg hover:shadow-cyan-900/20">
+                        <div class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-1">Fase 6 · 05:30</div>
+                        <h3 class="text-xl font-bold text-white mb-2">Matemáticas y Frustración</h3>
+                        <p class="text-slate-400 text-sm mb-4">Miras el reloj. Comienza el cálculo tóxico: 'Si me duermo ahora mismo, todavía conseguiré descansar dos horas y quince minutos'. La pura ansiedad de saberlo asegura que no dormirás ni un minuto más.</p>
+                        <div class="bg-black/60 border-l-2 border-cyan-500 p-3 rounded-r box-glow">
+                            <p class="text-cyan-300 italic text-sm font-serif text-glow">"Ya es tarde para dormir, pero muy temprano para vivir."</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="scroll-mt-24 bg-cyan-950/20 border border-cyan-900/50 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiMzMzQxNTUiLz48L3N2Zz4=')] opacity-20"></div>
+            
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <span class="text-4xl mb-4 block">👁️</span>
+                <h2 class="text-3xl font-bold text-white mb-4">¿Qué te diría tu yo de las 3AM?</h2>
+                <p class="text-slate-300 mb-8">Elige tu patrón de pensamiento nocturno más recurrente para descubrir el verdadero origen de tus noches en vela.</p>
+                
+                <div class="space-y-4 text-left" id="quiz-container">
+                    <label class="flex items-center p-4 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+                        <input type="radio" name="thought" value="past" class="w-5 h-5 text-cyan-500 bg-slate-900 border-slate-700 focus:ring-cyan-500">
+                        <span class="ml-3 text-slate-200">"Sigo repasando esa conversación que tuve hace tres años."</span>
+                    </label>
+                    <label class="flex items-center p-4 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+                        <input type="radio" name="thought" value="future" class="w-5 h-5 text-cyan-500 bg-slate-900 border-slate-700 focus:ring-cyan-500">
+                        <span class="ml-3 text-slate-200">"Tengo miedo de no llegar a cumplir las expectativas."</span>
+                    </label>
+                    <label class="flex items-center p-4 border border-slate-700 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+                        <input type="radio" name="thought" value="void" class="w-5 h-5 text-cyan-500 bg-slate-900 border-slate-700 focus:ring-cyan-500">
+                        <span class="ml-3 text-slate-200">"No pienso en nada, solo scrolleo el móvil para no sentir el silencio."</span>
+                    </label>
+                    
+                    <button onclick="revealMessage()" class="w-full mt-6 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold py-3 px-4 rounded-lg transition-colors">
+                        Recibir mensaje
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden mt-8 p-6 bg-slate-900 border border-cyan-400/50 rounded-lg fade-in">
+                    <div class="text-cyan-400 text-xs tracking-widest uppercase mb-2">Mensaje entrante (3:00 AM)</div>
+                    <p id="quiz-message" class="text-xl italic text-white font-serif mb-4">"..."</p>
+                    <p id="quiz-analysis" class="text-sm text-slate-400 border-t border-slate-800 pt-4">...</p>
+                    <button onclick="resetQuiz()" class="mt-4 text-xs text-cyan-400 underline hover:text-cyan-300">Intentar de nuevo</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="soluciones" class="scroll-mt-24 text-center md:text-left">
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">La Solución: Apagar la Mente</h2>
+                <p class="text-slate-400 text-lg max-w-3xl">
+                    "No era el móvil. Eras tú evitando escucharte." El tratamiento del insomnio requiere abordar tanto la higiene física como la psicológica.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl relative overflow-hidden group hover:border-cyan-400/30 transition-colors">
+                    <div class="text-3xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold text-white mb-2">TCC-I (Terapia Cognitivo-Conductual)</h3>
+                    <p class="text-slate-400 text-sm">El tratamiento estándar de oro. Ayuda a controlar y eliminar los pensamientos y acciones negativos que te mantienen despierto. Implica restricción del sueño y control de estímulos.</p>
+                </div>
+                
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl relative overflow-hidden group hover:border-cyan-400/30 transition-colors">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Detox de Estímulos Nocturnos</h3>
+                    <p class="text-slate-400 text-sm">Crear una barrera física y mental 1 hora antes de dormir. La cama debe ser solo para dormir. Si pasas 20 minutos sin conciliar el sueño, levántate y haz algo relajante con luz tenue.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-xl relative overflow-hidden group hover:border-cyan-400/30 transition-colors">
+                    <div class="text-3xl mb-4">📝</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Diario de Volcado</h3>
+                    <p class="text-slate-400 text-sm">Si el overthinking te ataca, escribe tus preocupaciones en un papel antes de apagar la luz. Trasladar el pensamiento ansioso de la cabeza al papel reduce la carga cognitiva.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-cyan-900 p-6 rounded-xl relative overflow-hidden box-glow">
+                    <div class="text-3xl mb-4">💤</div>
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Ayuda Externa & Suplementos</h3>
+                    <p class="text-slate-400 text-sm mb-4">A veces el ciclo necesita romperse artificialmente para restablecerse. El uso de melatonina o productos específicos ayudan a regular el ritmo circadiano.</p>
+                    <div class="inline-block bg-slate-950 border border-slate-800 rounded px-3 py-1 text-xs text-slate-500 italic">
+                        "Cuando tu mente no se apaga, necesitas ayuda para desconectar del ruido mental."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: Formulario Emocional -->
+        <section id="desahogo" class="scroll-mt-24">
+            <div class="max-w-2xl mx-auto bg-slate-900/30 backdrop-blur-md border border-slate-800/80 rounded-3xl p-8 md:p-12 relative overflow-hidden box-glow">
+                
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-900/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div id="confession-container" class="relative z-10 transition-opacity duration-500">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold text-white mb-3">Escribe lo que no te deja dormir</h2>
+                        <p class="text-cyan-200/60 font-serif italic text-lg">"A veces, el primer paso para apagar la mente es sacar las palabras de ella."</p>
+                    </div>
+
+                    <form id="confession-form" class="space-y-6 text-left">
+                        <div>
+                            <label for="nickname" class="block text-sm text-cyan-500 mb-2 font-medium">¿Cómo quieres que te llamemos?</label>
+                            <input type="text" id="nickname" required
+                                class="w-full bg-slate-950/80 border border-slate-700 rounded-xl p-4 text-slate-200 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all placeholder-slate-600" 
+                                placeholder="Tu nombre, una inicial, o un alias nocturno...">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm text-cyan-500 mb-2 font-medium">Correo <span class="text-slate-500 text-xs font-light">(opcional)</span></label>
+                            <input type="email" id="email" 
+                                class="w-full bg-slate-950/80 border border-slate-700 rounded-xl p-4 text-slate-200 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all placeholder-slate-600" 
+                                placeholder="Por si alguna vez necesitas que alguien te responda...">
+                        </div>
+
+                        <div>
+                            <label for="thoughts" class="block text-sm text-cyan-500 mb-2 font-medium">¿Qué te dice tu cabeza a las 3AM?</label>
+                            <textarea id="thoughts" required rows="5" 
+                                class="w-full bg-slate-950/80 border border-slate-700 rounded-xl p-4 text-slate-200 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all placeholder-slate-600 resize-none" 
+                                placeholder="Escribe aquí ese pensamiento que te da vueltas y no te deja en paz..."></textarea>
+                        </div>
+
+                        <button type="submit" 
+                            class="w-full bg-transparent border border-cyan-600 text-cyan-400 hover:bg-cyan-500 hover:text-slate-950 font-bold py-4 px-6 rounded-xl transition-all duration-300 mt-4 group shadow-[0_0_15px_rgba(34,211,238,0.05)] hover:shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+                            <span class="group-hover:tracking-wider transition-all duration-300">Soltarlo</span>
+                        </button>
+
+                        <p class="text-center text-xs text-slate-500 mt-6 font-light">Nadie te juzgará aquí. El buzón se vacía al amanecer.</p>
+                    </form>
+                </div>
+
+                <!-- Mensaje de éxito oculto por defecto -->
+                <div id="success-message" class="hidden relative z-10 text-center py-16 fade-in">
+                    <span class="text-5xl mb-6 block drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">🕊️</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Mensaje liberado</h3>
+                    <p class="text-slate-400 text-lg">Ya no tienes que cargar con eso esta noche.<br>Intenta cerrar los ojos.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 mt-20 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="text-slate-500 text-sm">
+                Proyecto Transmedia "Nadie duerme a las 3AM".<br>
+                Basado en datos clínicos sobre insomnio, apnea del sueño, parálisis del sueño y el impacto psicológico del overthinking en la arquitectura del sueño.
+            </p>
+            <div class="mt-4 text-cyan-900/50 text-xs">
+                Desarrollado para el análisis de comportamiento y UX.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup Charts
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'system-ui, sans-serif';
+
+            // 1. Doughnut Chart: Prevalence
+            const ctxInsomnia = document.getElementById('insomniaChart').getContext('2d');
+            new Chart(ctxInsomnia, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Insomnio Clínico', 'Sueño Insuficiente', 'Buen Descanso'],
+                    datasets: [{
+                        data: [25, 45, 30],
+                        backgroundColor: [
+                            '#22d3ee', // cyan-400
+                            '#0f766e', // teal-700
+                            '#1e293b'  // slate-800
+                        ],
+                        borderColor: '#020617',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // 2. Radar Chart: Factors
+            const ctxFactors = document.getElementById('factorsChart').getContext('2d');
+            new Chart(ctxFactors, {
+                type: 'radar',
+                data: {
+                    labels: ['Ansiedad/Overthinking', 'Uso de Pantallas', 'Horarios Irregulares', 'Consumo Cafeína', 'Aislamiento Social', 'Estrés Académico'],
+                    datasets: [{
+                        label: 'Impacto en la Generación Z',
+                        data: [90, 85, 70, 60, 75, 80],
+                        backgroundColor: 'rgba(34, 211, 238, 0.2)',
+                        borderColor: '#22d3ee',
+                        pointBackgroundColor: '#020617',
+                        pointBorderColor: '#22d3ee',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#22d3ee',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(148, 163, 184, 0.2)' },
+                            grid: { color: 'rgba(148, 163, 184, 0.2)' },
+                            pointLabels: { color: '#cbd5e1', font: { size: 11 } },
+                            ticks: { display: false, min: 0, max: 100 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Form submission handling para la nueva sección
+            const confessionForm = document.getElementById('confession-form');
+            if(confessionForm) {
+                confessionForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Evita que recargue la página
+                    
+                    const container = document.getElementById('confession-container');
+                    const successMsg = document.getElementById('success-message');
+                    
+                    // Transición suave
+                    container.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        container.classList.add('hidden');
+                        successMsg.classList.remove('hidden');
+                    }, 500); // 500ms coincide con la clase duration-500 de Tailwind
+                });
+            }
+        });
+
+        // Character Data State
+        const characterData = {
+            lucia: {
+                name: "Lucía",
+                profile: "Universitaria · 21 años",
+                message: "Le importas menos de lo que crees a quienes te importan.",
+                conflict: "Sobrepensar & Apnea del Sueño",
+                story: "Lucía vive pendiente de lo que los demás piensan de ella. Siempre quiere parecer perfecta y demostrar que es fácil de querer. A las 3AM, su mente desmonta sus ilusiones emocionales, haciéndole dudar de cada interacción del día.",
+                analysis: "El estrés psicológico severo y la ansiedad por el rechazo alteran sus ritmos respiratorios durante la noche. Esto se manifiesta como episodios de Apnea del Sueño (pausas en la respiración), provocando micro-despertares bruscos que impiden el sueño profundo. Pasa de la dependencia emocional a una autoconciencia forzada y dolorosa en la madrugada."
+            },
+            laura: {
+                name: "Laura",
+                profile: "Sociable · 23 años",
+                message: "No estás feliz. Solo estás distraída.",
+                conflict: "Vacío Emocional & Insomnio de Mantenimiento",
+                story: "Siempre rodeada de gente, pero incapaz de estar sola. Muestra una 'vida perfecta' en redes. Cuando le preguntan qué pasa, ella dice que todo está bien y se autoconvence de ello. Pero al llegar la noche, las distracciones desaparecen.",
+                analysis: "Padece insomnio crónico de mantenimiento. Evita sus emociones durante el día mediante la hiperconexión social. Al detenerse los estímulos en la cama, el vacío emocional genera picos de cortisol que la despiertan en medio de la noche o no le permiten conciliar el sueño en absoluto. Su arco requiere pasar de la evasión a la confrontación interna."
+            },
+            daniel: {
+                name: "Daniel",
+                profile: "Introvertido · 24 años",
+                message: "No la echas de menos. Echas de menos cómo te hacía sentir.",
+                conflict: "Nostalgia Tóxica & Parálisis del Sueño",
+                story: "Atrapado en el pasado, no supera una relación y la pérdida de su mejor amiga. Los mensajes de su mente lo obligan a reinterpretar sus recuerdos constantes. Mantiene horarios de sueño completamente desregulados por el agobio.",
+                analysis: "La combinación de estrés agudo, trauma emocional no resuelto y privación del sueño desencadenan episodios frecuentes de Parálisis del Sueño. El cerebro despierta antes que el cuerpo, generando alucinaciones hipnagógicas (llega a ver figuras de su pasado en la habitación) inducidas por su estado emocional. Necesita transitar de la idealización al cierre emocional."
+            }
+        };
+
+        function loadCharacter(charId) {
+            // Update UI State
+            document.querySelectorAll('.char-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-cyan-400', 'bg-slate-800');
+            });
+            document.getElementById(`btn-${charId}`).classList.add('ring-2', 'ring-cyan-400', 'bg-slate-800');
+
+            // Toggle visibility
+            document.getElementById('character-prompt').classList.add('hidden');
+            const displayObj = document.getElementById('character-display');
+            displayObj.classList.remove('hidden');
+            
+            // Re-trigger animation
+            displayObj.classList.remove('fade-in');
+            void displayObj.offsetWidth; // trigger reflow
+            displayObj.classList.add('fade-in');
+
+            // Populate data
+            const data = characterData[charId];
+            document.getElementById('char-name').textContent = data.name;
+            document.getElementById('char-profile').textContent = data.profile;
+            document.getElementById('char-message').textContent = `"${data.message}"`;
+            document.getElementById('char-conflict').textContent = data.conflict;
+            document.getElementById('char-story').textContent = data.story;
+            document.getElementById('char-analysis').textContent = data.analysis;
+        }
+
+        function revealMessage() {
+            const selected = document.querySelector('input[name="thought"]:checked');
+            if (!selected) {
+                alert("Por favor, selecciona un pensamiento.");
+                return;
+            }
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            
+            const messageEl = document.getElementById('quiz-message');
+            const analysisEl = document.getElementById('quiz-analysis');
+
+            if (selected.value === 'past') {
+                messageEl.textContent = '"Estás anclado a una versión de ti que ya no existe."';
+                analysisEl.innerHTML = "<strong>Diagnóstico: Insomnio de Rumiación.</strong> Tu mente usa la noche para intentar resolver eventos del pasado porque sientes falta de control en tu presente. <em>Solución médica:</em> Practicar el 'diario de volcado' horas antes de dormir para cerrar ciclos cognitivos.";
+            } else if (selected.value === 'future') {
+                messageEl.textContent = '"Mañana vas a fingir otra vez."';
+                analysisEl.innerHTML = "<strong>Diagnóstico: Ansiedad Anticipatoria.</strong> Generas picos de adrenalina imaginando escenarios catastróficos. Esto bloquea físicamente la transición a las fases de sueño REM. <em>Solución médica:</em> Técnicas de respiración 4-7-8 y control de estímulos en la habitación.";
+            } else if (selected.value === 'void') {
+                messageEl.textContent = '"El ruido de la pantalla es más fácil que el silencio de tu cabeza."';
+                analysisEl.innerHTML = "<strong>Diagnóstico: Procrastinación del Sueño en Venganza.</strong> Robas horas a la noche porque sientes que no tuviste tiempo libre durante el día. La luz azul de la pantalla está destruyendo tu producción de melatonina natural. <em>Solución médica:</em> Detox digital 1h antes de dormir y rutinas de desconexión.";
+            }
+        }
+
+        function resetQuiz() {
+            const radios = document.querySelectorAll('input[name="thought"]');
+            radios.forEach(r => r.checked = false);
+            
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
